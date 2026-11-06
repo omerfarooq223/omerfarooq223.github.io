@@ -29,8 +29,9 @@
 - **Gemma Claim Verification Engine**: Autonomous fact-checking and claim verification engine fine-tuned from Google Gemma 4 12B using 4-bit NF4 QLoRA, sub-50ms token latency, and hallucination reduction heuristics. (Repository currently private.)
 - **Personal AI Employee**: Local-first autonomous executive assistant agent running on custom tool orchestration with local LLMs and persistent task queues.
 - **AutoGrader Agent**: Autonomous multi-agent code grading system evaluating AST correctness, security patterns, and style rubrics.
-- **SHAP Agentic IDS**: Explainable AI network intrusion detection combining gradient boosting with SHAP-driven alert reasoning and automated defensive actions.
+- **SHAP Agentic IDS**: Explainable AI network intrusion detection combining gradient boosting with SHAP-driven alert reasoning and automated defensive actions. (Repository currently private.)
 - **DocuStratum Studio**: Deterministic web content ingestion studio and Chrome MV3 extension with safe DOM traversal, dual-chunking comparator, 100% on-device PyTorch neural retrieval, and 1-click live DOM citation jump.
+- **Cairn (Dual-Path RAG Workspace)**: Multi-tenant document chat application and public knowledge book explorer combining full-text search, PostgreSQL pgvector dense embeddings, and knowledge graph traversal with Celery background ingestion, PII masking, and Gemini/Groq per-request routing. GitHub: https://github.com/omerfarooq223/Cairn
 - **InboxVerity AI**: Multi-layered email security agent detecting spear phishing, spoofing, and social engineering attacks via LLM threat signals.
 - **CareerPilot Agent**: Career trajectory planning agent performing semantic skill matching against live tech industry job listings.
 - **Agentic Fire & Hazard Detection**: Vision-based safety detection pipeline integrating YOLO and agentic incident escalation protocols.

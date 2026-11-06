@@ -390,7 +390,42 @@ let modalMediaSources = [];
           '<strong>LangGraph:</strong> Structured multi-step agent reasoning and tool orchestration.',
           '<strong>React, Flask, SQLite, Scapy:</strong> Dashboard, backend API, persistence, and live packet capture.'
         ],
-        github: 'https://github.com/omerfarooq223/shap-agentic-ids'
+        github: 'https://github.com/omerfarooq223/shap-agentic-ids',
+        isPrivate: true
+      },
+      cairn: {
+        title: 'Cairn — Dual-Path RAG Workspace',
+        subtitle: 'Next.js / FastAPI / PostgreSQL pgvector / Celery · 2026',
+        media: [
+          'images/cairn-public-book.webp',
+          'images/cairn-chat.webp',
+          'images/cairn-documents.webp',
+          'images/cairn-owner.webp'
+        ],
+        alt: 'Cairn Public Knowledge Book Explorer, Analytical Document Chat Workbench, and Document Library',
+        tags: ['Hybrid RAG', 'Next.js & TypeScript', 'FastAPI', 'PostgreSQL pgvector', 'Redis & Celery', 'Gemini & Groq', 'PII Masking', 'PostgreSQL RLS'],
+        overview: [
+          'A full-stack retrieval-augmented generation workspace combining a <strong>multi-tenant document chat application</strong> with a separate <strong>public knowledge book explorer</strong>.',
+          'Cairn decouples tenant document ingestion (asynchronous Celery workers for layout parsing, PII masking, summarization, chunking, 1536d embedding, and knowledge graph extraction) from a dedicated 9-chapter public-book corpus indexed with local 384d MiniLM vectors—ensuring strict answer grounding and verifiable passage citations.'
+        ],
+        featuresTitle: 'Detailed Features',
+        features: [
+          '<strong>Dual-Path RAG Architecture:</strong> Separates tenant-uploaded document workflows (PDF, DOCX, TXT) from an instant, pre-indexed 9-chapter public knowledge book explorer.',
+          '<strong>Hybrid Retrieval Engine:</strong> Combines full-text lexical search, dense vector similarity (<code>pgvector</code>), and knowledge graph triple traversal for high-recall context assembly.',
+          '<strong>Async Celery Ingestion Pipeline:</strong> Background workers parse document layouts, mask sensitive PII, generate summaries, chunk passages, and compute 1536-dimensional <code>gemini-embedding-2</code> vectors.',
+          '<strong>Per-Request Model Routing:</strong> Supports live model switching across Google Gemini and Groq (GPT-OSS 120B/20B) with transparent provider error reporting and no silent fallbacks.',
+          '<strong>Multi-Tenant Security & RLS:</strong> Enforces PostgreSQL Row-Level Security (RLS) with a restricted runtime database role, JWT authentication, and account-scoped chat histories.',
+          '<strong>Observability & Evaluation:</strong> Integrated OpenTelemetry/Jaeger distributed tracing, dbt analytics models, Locust load testing, and pytest regression suites.'
+        ],
+        stackTitle: 'Technology Stack',
+        stack: [
+          '<strong>FastAPI & Python 3.11+:</strong> Asynchronous REST API, ingestion orchestration, hybrid retrieval, and citation validation.',
+          '<strong>Next.js & TypeScript:</strong> Interactive document library, analytical chat workbench, chapter explorer, and admin telemetry dashboard.',
+          '<strong>PostgreSQL & pgvector:</strong> Vector similarity indexing, relational metadata storage, and Row-Level Security (RLS) tenant isolation.',
+          '<strong>Redis & Celery:</strong> Distributed task queue for background document parsing, PII redaction, embedding, and graph triple extraction.',
+          '<strong>Gemini & Groq + MiniLM:</strong> Per-request LLM answer generation, 1536d cloud embeddings, and local 384d <code>all-MiniLM-L6-v2</code> book indexing.'
+        ],
+        github: 'https://github.com/omerfarooq223/Cairn'
       },
       clarityhire: {
         title: 'ClarityHire — AI Resume Screening & Bias Detection',
