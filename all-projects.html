@@ -822,10 +822,11 @@
         stack: ['Claude Code', 'Flask', 'Gmail API', 'Playwright']
       },
       {
-        id: 'autograder', n: '003', title: 'AutoGrader Agent', tag: 'Agentic AI', cats: 'agentic automation',
-        img: 'images/autograder.webp',
-        desc: 'Comprehensive academic evaluation agent with vision analysis, dual-similarity plagiarism detection, and automated rubric generation that standardizes student submissions into grading reports.',
-        stack: ['Python', 'Groq', 'PyMuPDF']
+        id: 'asfliot', n: '003', title: 'ASFL-IoT', tag: 'IEEE Published · Research', cats: 'ml cyber',
+        img: 'images/asfl-iot-architecture.webp',
+        desc: 'Peer-reviewed IEEE ICES&T 2026 paper on adaptive secure federated learning for IoT — reduces malicious device admission from 1.000 to 0.0044, recovers accuracy to 0.924 at 40% packet loss, and achieves Byzantine robustness under 30% sign-flip attacks.',
+        stack: ['Federated Learning', 'Byzantine Robustness', 'Differential Privacy', 'IoT Security', 'IEEE Published'],
+        github: 'https://github.com/omerfarooq223/ASFL-IoT-Research'
       },
       {
         id: 'shapids', n: '004', title: 'SHAP-Explained Agentic IDS', tag: 'Cybersecurity', cats: 'agentic ml cyber',
@@ -836,121 +837,127 @@
         privateNote: 'This repository is not publicly available at this time. It will be released in the future.'
       },
       {
-        id: 'docustratum', n: '005', title: 'DocuStratum Studio', tag: 'Local-First RAG', cats: 'agentic ml automation cyber',
-        img: 'images/docustratum-dom-capture.webp',
-        desc: 'Deterministic web content ingestion studio and Chrome extension with safe DOM traversal, dual-chunking comparator, 100% local PyTorch neural retrieval, and 1-click live DOM citation jump.',
-        stack: ['Chrome MV3', 'FastAPI', 'PyTorch', 'React 18', 'Groq']
-      },
-      {
-        id: 'cairn', n: '006', title: 'Cairn: Dual-Path RAG', tag: 'Hybrid RAG', cats: 'agentic ml automation',
-        img: 'images/cairn-public-book.webp',
-        desc: 'Multi-tenant document workspace and public knowledge book explorer combining full-text, pgvector dense embeddings, and graph retrieval with PII masking and source citations.',
-        stack: ['Next.js', 'FastAPI', 'pgvector', 'Celery', 'Gemini & Groq']
-      },
-      {
-        id: 'inboxverity', n: '007', title: 'InboxVerity AI', tag: 'Cybersecurity', cats: 'cyber',
-        img: 'images/inboxverity-dashboard-overview.png',
-        desc: 'Chrome extension and FastAPI backend for phishing email detection with heuristic and LLM analysis.',
-        stack: ['FastAPI', 'Groq', 'Extension']
-      },
-      {
-        id: 'firewatch', n: '008', title: 'FireWatch AI', tag: 'Computer Vision', cats: 'agentic ml automation',
-        img: 'images/firewatch1.webp',
-        desc: 'YOLOv8 fire and smoke detection system with autonomous incident response and RAG assistant.',
-        stack: ['YOLOv8', 'React', 'RAG']
-      },
-      {
-        id: 'careerpilot', n: '009', title: 'CareerPilot: AI CTO', tag: 'Agentic AI', cats: 'agentic automation',
-        img: 'images/careerpilot.webp',
-        desc: 'Autonomous career coach that audits repositories, tracks growth, and delivers weekly coaching.',
-        stack: ['FastAPI', 'SQLite', 'MCP']
-      },
-      {
-        id: 'autoresearch', n: '010', title: 'AutoResearch Agent', tag: 'Agentic AI', cats: 'agentic automation',
-        img: 'images/autoresearchagent.webp',
-        desc: 'Research engine that performs multi-source synthesis and generates professional PDF reports.',
-        stack: ['LLMs', 'Groq', 'Tavily']
-      },
-      {
-        id: 'parking', n: '011', title: 'Parking Detection System', tag: 'Machine Learning', cats: 'ml',
-        img: 'images/parkingdetection2.webp',
-        desc: 'YOLOv8 and DBSCAN vision system for parking spot detection, ranking, and assistant queries.',
-        stack: ['YOLOv8', 'OpenCV', 'Gradio']
-      },
-      {
-        id: 'urduplanner', n: '012', title: 'UrduPlanner Agent', tag: 'NLP', cats: 'agentic ml automation',
-        img: 'images/urduplanner.webp',
-        desc: 'NLP and OCR pipeline for Urdu text reconstruction, RTL alignment, and document automation.',
-        stack: ['OCR', 'Groq', 'Python']
-      },
-      {
-        id: 'ospilot', n: '013', title: 'OS Pilot', tag: 'Agentic AI', cats: 'agentic automation',
-        img: 'images/os-pilot-dashboard.webp',
-        desc: 'Local-first multi-agent workspace recovery assistant for scanning, planning, quarantine, and restore.',
-        stack: ['React', 'Tauri', 'FastAPI']
-      },
-      {
-        id: 'clarityhire', n: '014', title: 'ClarityHire', tag: 'Responsible AI', cats: 'agentic ml cyber automation',
-        img: 'images/clarityhire-dashboard.webp',
-        desc: 'Human-in-the-loop resume screening with blind evaluation, explainable scoring, and synthetic demographic bias auditing.',
-        stack: ['FastAPI', 'React', 'Celery', 'Fairlearn']
-      },
-      {
-        id: 'personadiff', n: '015', title: 'PersonaDiff', tag: 'Browser Systems', cats: 'automation cyber',
+        id: 'personadiff', n: '005', title: 'PersonaDiff', tag: 'Browser Systems', cats: 'automation cyber',
         img: 'images/personadiff-analysis.webp',
         desc: 'Evidence-first platform for isolated multi-persona web journeys, explainable diffs, tamper-evident capture, and offline replay.',
         stack: ['Playwright', 'TypeScript', 'Fastify']
       },
       {
-        id: 'autoreach', n: '016', title: 'AutoReach Hub', tag: 'Intelligent Automation', cats: 'agentic automation',
+        id: 'autograder', n: '006', title: 'AutoGrader Agent', tag: 'Agentic AI', cats: 'agentic automation',
+        img: 'images/autograder.webp',
+        desc: 'Comprehensive academic evaluation agent with vision analysis, dual-similarity plagiarism detection, and automated rubric generation that standardizes student submissions into grading reports.',
+        stack: ['Python', 'Groq', 'PyMuPDF']
+      },
+      {
+        id: 'clarityhire', n: '007', title: 'ClarityHire', tag: 'Responsible AI', cats: 'agentic ml cyber automation',
+        img: 'images/clarityhire-dashboard.webp',
+        desc: 'Human-in-the-loop resume screening with blind evaluation, explainable scoring, and synthetic demographic bias auditing.',
+        stack: ['FastAPI', 'React', 'Celery', 'Fairlearn']
+      },
+      {
+        id: 'cairn', n: '008', title: 'Cairn: Dual-Path RAG', tag: 'Hybrid RAG', cats: 'agentic ml automation',
+        img: 'images/cairn-public-book.webp',
+        desc: 'Multi-tenant document workspace and public knowledge book explorer combining full-text, pgvector dense embeddings, and graph retrieval with PII masking and source citations.',
+        stack: ['Next.js', 'FastAPI', 'pgvector', 'Celery', 'Gemini & Groq']
+      },
+      {
+        id: 'docustratum', n: '009', title: 'DocuStratum Studio', tag: 'Local-First RAG', cats: 'agentic ml automation cyber',
+        img: 'images/docustratum-dom-capture.webp',
+        desc: 'Deterministic web content ingestion studio and Chrome extension with safe DOM traversal, dual-chunking comparator, 100% local PyTorch neural retrieval, and 1-click live DOM citation jump.',
+        stack: ['Chrome MV3', 'FastAPI', 'PyTorch', 'React 18', 'Groq']
+      },
+      {
+        id: 'firewatch', n: '010', title: 'FireWatch AI', tag: 'Computer Vision', cats: 'agentic ml automation',
+        img: 'images/firewatch1.webp',
+        desc: 'YOLOv8 fire and smoke detection system with autonomous incident response and RAG assistant.',
+        stack: ['YOLOv8', 'React', 'RAG']
+      },
+      {
+        id: 'autoresearch', n: '011', title: 'AutoResearch Agent', tag: 'Agentic AI', cats: 'agentic automation',
+        img: 'images/autoresearchagent.webp',
+        desc: 'Research engine that performs multi-source synthesis and generates professional PDF reports.',
+        stack: ['LLMs', 'Groq', 'Tavily']
+      },
+      {
+        id: 'parking', n: '012', title: 'Parking Detection System', tag: 'Machine Learning', cats: 'ml',
+        img: 'images/parkingdetection2.webp',
+        desc: 'YOLOv8 and DBSCAN vision system for parking spot detection, ranking, and assistant queries.',
+        stack: ['YOLOv8', 'OpenCV', 'Gradio']
+      },
+      {
+        id: 'urduplanner', n: '013', title: 'UrduPlanner Agent', tag: 'NLP', cats: 'agentic ml automation',
+        img: 'images/urduplanner.webp',
+        desc: 'NLP and OCR pipeline for Urdu text reconstruction, RTL alignment, and document automation.',
+        stack: ['OCR', 'Groq', 'Python']
+      },
+      {
+        id: 'ospilot', n: '014', title: 'OS Pilot', tag: 'Agentic AI', cats: 'agentic automation',
+        img: 'images/os-pilot-dashboard.webp',
+        desc: 'Local-first multi-agent workspace recovery assistant for scanning, planning, quarantine, and restore.',
+        stack: ['React', 'Tauri', 'FastAPI']
+      },
+      {
+        id: 'autoreach', n: '015', title: 'AutoReach Hub', tag: 'Intelligent Automation', cats: 'agentic automation',
         img: 'images/autoreach-dashboard.webp',
         desc: 'Smart multi-channel outreach platform with Google Gemini AI copywriting, dynamic variables, Microsoft 365 OAuth2 SSO, and UTF-8 WhatsApp messaging.',
         stack: ['Flask', 'Gemini AI', 'Microsoft 365', 'WhatsApp']
       },
       {
-        id: 'documorph', n: '017', title: 'DocuMorph', tag: 'Document AI', cats: 'agentic automation',
+        id: 'documorph', n: '016', title: 'DocuMorph', tag: 'Document AI', cats: 'agentic automation',
         img: 'images/documorph-preview.webp',
         desc: 'Local-first intelligent document extraction engine that converts PDFs into clean, validated, and provenance-grounded JSON.',
         stack: ['TypeScript', 'pdfjs-dist', 'Tesseract.js', 'Node.js']
       },
       {
-        id: 'pokemon', n: '018', title: 'Pokémon TCG AI Agent', tag: 'Game AI', cats: 'agentic ml',
+        id: 'inboxverity', n: '017', title: 'InboxVerity AI', tag: 'Cybersecurity', cats: 'cyber',
+        img: 'images/inboxverity-dashboard-overview.png',
+        desc: 'Chrome extension and FastAPI backend for phishing email detection with heuristic and LLM analysis.',
+        stack: ['FastAPI', 'Groq', 'Extension']
+      },
+      {
+        id: 'careerpilot', n: '018', title: 'CareerPilot: AI CTO', tag: 'Agentic AI', cats: 'agentic automation',
+        img: 'images/careerpilot.webp',
+        desc: 'Autonomous career coach that audits repositories, tracks growth, and delivers weekly coaching.',
+        stack: ['FastAPI', 'SQLite', 'MCP']
+      },
+      {
+        id: 'pokemon', n: '019', title: 'Pokémon TCG AI Agent', tag: 'Game AI', cats: 'agentic ml',
         img: 'images/pokemon-preview.webp',
         desc: 'State-aware Kaggle battle agent evolved over 18 versions and certified at a 91.5% local win rate across 294 matches.',
         stack: ['Python', 'Planning', 'Simulation']
       },
       {
-        id: 'spatialfx', n: '019', title: 'Spatial-FX', tag: 'Computer Vision', cats: 'ml',
+        id: 'spatialfx', n: '020', title: 'Spatial-FX', tag: 'Computer Vision', cats: 'ml',
         img: 'images/spatialfx-preview.webp',
         desc: 'MediaPipe-powered hand tracking playground with gesture recognition, air painting, cinematic effects, and full-body invisibility.',
         stack: ['MediaPipe', 'Canvas 2D', 'JavaScript']
       },
       {
-        id: 'nexus', n: '020', title: 'NexusML: MLOps', tag: 'MLOps', cats: 'ml automation',
+        id: 'nexus', n: '021', title: 'NexusML: MLOps', tag: 'MLOps', cats: 'ml automation',
         img: '',
         desc: 'Production-ready inference pipeline featuring DistilBERT benchmarks and a 1TB scaling strategy.',
         stack: ['DistilBERT', 'Docker', 'Spark']
       },
       {
-        id: 'language', n: '021', title: 'Language Recognition', tag: 'Machine Learning', cats: 'ml',
+        id: 'language', n: '022', title: 'Language Recognition', tag: 'Machine Learning', cats: 'ml',
         img: '',
         desc: 'Language classifier built with custom feature engineering, preprocessing, and logistic regression.',
         stack: ['Python', 'Scikit-learn', 'NLP']
       },
       {
-        id: 'solana', n: '022', title: 'Solana Trading Agent', tag: 'Agentic AI', cats: 'agentic automation',
+        id: 'solana', n: '023', title: 'Solana Trading Agent', tag: 'Agentic AI', cats: 'agentic automation',
         img: '',
         desc: 'Skills-based trading agent for Solana with risk math, monitoring, and secure trade logging.',
         stack: ['Claude Code', 'Solana', 'Web3']
       },
       {
-        id: 'jira', n: '023', title: 'Jira-Slack Integration', tag: 'Automation', cats: 'automation',
+        id: 'jira', n: '024', title: 'Jira-Slack Integration', tag: 'Automation', cats: 'automation',
         img: '',
         desc: 'n8n workflows for issue tracking, automated notifications, and REST API orchestration.',
         stack: ['n8n', 'Jira', 'Slack']
       },
       {
-        id: 'dl', n: '024', title: 'DL Coursework', tag: 'Deep Learning', cats: 'ml',
+        id: 'dl', n: '025', title: 'DL Coursework', tag: 'Deep Learning', cats: 'ml',
         img: '',
         desc: 'Neural network experiments from scratch, including CNNs, LSTMs, and sequence models.',
         stack: ['PyTorch', 'TensorFlow', 'NumPy']
