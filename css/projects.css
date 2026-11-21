@@ -1349,7 +1349,8 @@
       filter: brightness(1.15);
     }
 
-    .github-icon-btn {
+    .github-icon-btn,
+    .linkedin-icon-btn {
       width: 58px;
       height: 58px;
       border-radius: 50%;
@@ -1367,6 +1368,12 @@
     .github-icon-btn:hover {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .linkedin-icon-btn:hover {
+      background: rgba(10, 102, 194, 0.15);
+      border-color: rgba(10, 102, 194, 0.4);
+      color: #70b5f9;
     }
 
 

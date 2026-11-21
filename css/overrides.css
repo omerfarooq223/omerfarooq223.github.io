@@ -112,6 +112,7 @@
     .btn-a,
     .shimmer-btn,
     .github-icon-btn,
+    .linkedin-icon-btn,
     .preview-hover-btn,
     .cl {
       border-radius: 10px;
@@ -3069,6 +3070,29 @@
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.4) !important;
     }
 
+    #projects .proj-card .linkedin-icon-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 34px !important;
+      height: 34px !important;
+      color: #94a3b8 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      border-radius: 8px !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+      transition: all 0.25s ease !important;
+      cursor: pointer !important;
+      flex: 0 0 34px !important;
+    }
+
+    #projects .proj-card .linkedin-icon-btn:hover {
+      color: #0a66c2 !important;
+      border-color: rgba(10, 102, 194, 0.6) !important;
+      background: rgba(10, 102, 194, 0.15) !important;
+      transform: translateY(-2px) scale(1.05) !important;
+      box-shadow: 0 0 12px rgba(10, 102, 194, 0.4) !important;
+    }
+
     /* ===========================================================================
    RESPONSIVE BREAKPOINTS
    =========================================================================== */
@@ -3973,6 +3997,19 @@
       color: #075985 !important;
       background: rgba(186, 230, 253, .9) !important;
       border-color: rgba(3, 105, 161, .68) !important;
+    }
+
+    html[data-theme="light"] #projects .proj-card .linkedin-icon-btn {
+      color: #334155 !important;
+      background: rgba(226, 232, 240, .96) !important;
+      border-color: rgba(71, 85, 105, .48) !important;
+    }
+
+    html[data-theme="light"] #projects .proj-card .linkedin-icon-btn:hover,
+    html[data-theme="light"] #projects .proj-card .linkedin-icon-btn:focus-visible {
+      color: #0a66c2 !important;
+      background: rgba(186, 230, 253, .9) !important;
+      border-color: rgba(10, 102, 194, .68) !important;
     }
 
     html[data-theme="light"] #projects .project-filter-btn {

@@ -15,7 +15,7 @@ function startModalAutoplay() {
   if (modalMediaSources.length > 1) {
     modalMediaAutoplay = setInterval(() => {
       stepModalMedia(1, false);
-    }, 3600);
+    }, 3200);
   }
 }
 
@@ -31,7 +31,33 @@ function resetModalAutoplay() {
   startModalAutoplay();
 }
 
-function updateModalMedia() {
+function setModalMediaSlide(newIndex) {
+  if (!modalMediaSources.length) return;
+  modalMediaIndex = ((newIndex % modalMediaSources.length) + modalMediaSources.length) % modalMediaSources.length;
+
+  const stage = document.getElementById('m-media-stage');
+  if (!stage) return;
+
+  const slides = stage.querySelectorAll('.m-media-slide');
+  slides.forEach((slide, idx) => {
+    if (idx === modalMediaIndex) {
+      slide.classList.add('is-active');
+    } else {
+      slide.classList.remove('is-active');
+    }
+  });
+
+  const dots = stage.querySelectorAll('.m-media-dot');
+  dots.forEach((dot, idx) => {
+    if (idx === modalMediaIndex) {
+      dot.classList.add('active');
+    } else {
+      dot.classList.remove('active');
+    }
+  });
+}
+
+function buildModalMediaStage() {
   const stage = document.getElementById('m-media-stage');
   const mediaBox = stage ? stage.closest('.m-vid-box-premium') : null;
 
@@ -45,45 +71,44 @@ function updateModalMedia() {
   if (mediaBox) mediaBox.style.display = '';
 
   if (stage) {
-    // Ensure index is within bounds
-    if (modalMediaIndex >= modalMediaSources.length) modalMediaIndex = 0;
+    modalMediaIndex = 0;
 
     const slidesHtml = modalMediaSources.map((src, index) => {
-      const isActive = index === modalMediaIndex;
-      return `<img id="m-media-${index}" class="m-media-slide${isActive ? ' is-active' : ''}" src="${src}" alt="Project preview ${index + 1}" width="1400" height="757" loading="lazy" />`;
+      const isActive = index === 0;
+      return `<img id="m-media-${index}" class="m-media-slide${isActive ? ' is-active' : ''}" src="${src}" alt="Project preview ${index + 1}" />`;
     }).join('');
 
     const showControls = modalMediaSources.length > 1;
     const controlsHtml = `
           <div class="m-media-controls" style="${showControls ? '' : 'display:none;'}">
-            <button type="button" class="m-media-nav m-media-prev" onclick="stepModalMedia(-1)" aria-label="Previous image">‹</button>
+            <button type="button" class="m-media-nav m-media-prev" onclick="stepModalMedia(-1, true)" aria-label="Previous image">‹</button>
             <div id="m-media-dots" class="m-media-dots">
-              ${showControls ? modalMediaSources.map((_, index) => `<button type="button" class="m-media-dot${index === modalMediaIndex ? ' active' : ''}" aria-label="Show image ${index + 1}" data-index="${index}"></button>`).join('') : ''}
+              ${showControls ? modalMediaSources.map((_, index) => `<button type="button" class="m-media-dot${index === 0 ? ' active' : ''}" aria-label="Show image ${index + 1}" data-index="${index}"></button>`).join('') : ''}
             </div>
-            <button type="button" class="m-media-nav m-media-next" onclick="stepModalMedia(1)" aria-label="Next image">›</button>
+            <button type="button" class="m-media-nav m-media-next" onclick="stepModalMedia(1, true)" aria-label="Next image">›</button>
           </div>`;
 
     stage.innerHTML = slidesHtml + controlsHtml;
-
-    stage.onmouseenter = stopModalAutoplay;
-    stage.onmouseleave = startModalAutoplay;
 
     const newDots = stage.querySelectorAll('.m-media-dot');
     newDots.forEach(dot => {
       dot.addEventListener('click', (e) => {
         e.stopPropagation();
-        modalMediaIndex = parseInt(dot.dataset.index, 10) || 0;
-        updateModalMedia();
+        const targetIndex = parseInt(dot.dataset.index, 10) || 0;
+        setModalMediaSlide(targetIndex);
         resetModalAutoplay();
       });
     });
   }
 }
 
+function updateModalMedia() {
+  buildModalMediaStage();
+}
+
 function stepModalMedia(direction, userAction = true) {
   if (modalMediaSources.length < 2) return;
-  modalMediaIndex = (modalMediaIndex + direction + modalMediaSources.length) % modalMediaSources.length;
-  updateModalMedia();
+  setModalMediaSlide(modalMediaIndex + direction);
   if (userAction) {
     resetModalAutoplay();
   }
@@ -121,7 +146,7 @@ const projectModalData = {
       '<strong>Scikit-learn:</strong> Macro-F1 computation, confusion matrix evaluation, and dataset stratification.'
     ],
     github: 'https://github.com/omerfarooq223/gemma-claim-verification',
-    isPrivate: true
+    linkedin: 'https://lnkd.in/p/dc8jKtyT'
   },
   autograder: {
     title: 'AutoGrader Agent',
@@ -149,7 +174,8 @@ const projectModalData = {
       '<strong>PyMuPDF & python-docx:</strong> Advanced document parsing and image extraction.',
       '<strong>Streamlit:</strong> Interactive workspace for rubric management and real-time grading monitoring.'
     ],
-    github: 'https://github.com/omerfarooq223/AutoGrader-Agent'
+    github: 'https://github.com/omerfarooq223/AutoGrader-Agent',
+    linkedin: 'https://lnkd.in/p/drSX3SBf'
   },
   careerpilot: {
     title: 'CareerPilot: AI CTO',
@@ -176,7 +202,8 @@ const projectModalData = {
       '<strong>Gmail API:</strong> Automated Friday evening progress reports.',
       '<strong>Vanilla JS & Glassmorphism:</strong> Premium, responsive web dashboard and chat UI.'
     ],
-    github: 'https://github.com/omerfarooq223/CareerPilot-Agent'
+    github: 'https://github.com/omerfarooq223/CareerPilot-Agent',
+    linkedin: 'https://lnkd.in/p/dxk_--2D'
   },
   aiemployee: {
     title: 'Personal AI Employee',
@@ -204,7 +231,8 @@ const projectModalData = {
       '<strong>Playwright:</strong> Reliable LinkedIn posting automation.',
       '<strong>Groq LLaMA 3.3 70B:</strong> Optional high-speed generation for replies and posts.'
     ],
-    github: 'https://github.com/omerfarooq223/personal-ai-employee'
+    github: 'https://github.com/omerfarooq223/personal-ai-employee',
+    linkedin: 'https://lnkd.in/p/dJwFb-5U'
   },
   inboxverity: {
     title: 'InboxVerity AI',
@@ -230,7 +258,8 @@ const projectModalData = {
       '<strong>Groq LLM & Hugging Face:</strong> Powers the risk analysis and natural language understanding.',
       '<strong>Chrome Extension API:</strong> Seamlessly integrates with the user browser.'
     ],
-    github: 'https://github.com/omerfarooq223/InboxVerity-AI'
+    github: 'https://github.com/omerfarooq223/InboxVerity-AI',
+    linkedin: 'https://lnkd.in/p/dywm-baF'
   },
   parking: {
     title: 'Parking Detection System',
@@ -256,7 +285,8 @@ const projectModalData = {
       '<strong>Gradio:</strong> Modern web interface for image and video processing control.',
       '<strong>Hugging Face API:</strong> Powers the conversational assistant layer.'
     ],
-    github: 'https://github.com/omerfarooq223/parking-detection-system'
+    github: 'https://github.com/omerfarooq223/parking-detection-system',
+    linkedin: 'https://lnkd.in/p/drSX3SBf'
   },
   autoresearch: {
     title: 'AutoResearch Agent',
@@ -282,7 +312,8 @@ const projectModalData = {
       '<strong>ReportLab/FPDF:</strong> Dynamic professional PDF document generation.',
       '<strong>Python Orchestration:</strong> Efficient asynchronous search and synthesis pipeline.'
     ],
-    github: 'https://github.com/omerfarooq223/autoresearch-agent'
+    github: 'https://github.com/omerfarooq223/autoresearch-agent',
+    linkedin: 'https://lnkd.in/p/dJwFb-5U'
   },
   urduplanner: {
     title: 'UrduPlanner: Intelligent NLP Agent',
@@ -308,7 +339,8 @@ const projectModalData = {
       '<strong>python-docx:</strong> Automated Word template injection and styling.',
       '<strong>Flask & Rich:</strong> Dual web and CLI interfaces for varied user workflows.'
     ],
-    github: 'https://github.com/omerfarooq223/UrduPlanner-Agent'
+    github: 'https://github.com/omerfarooq223/UrduPlanner-Agent',
+    linkedin: 'https://lnkd.in/p/dxk_--2D'
   },
   ospilot: {
     title: 'OS Pilot',
@@ -338,7 +370,8 @@ const projectModalData = {
       '<strong>SQLite:</strong> Audit logs, quarantine metadata, restore history, feedback, and scan snapshots.',
       '<strong>Restricted MCP-Style Tools:</strong> Narrow allowlist for scanning, validation, quarantine, restore, and reporting.'
     ],
-    github: 'https://github.com/omerfarooq223/ospilot-agent'
+    github: 'https://github.com/omerfarooq223/ospilot-agent',
+    linkedin: 'https://lnkd.in/p/dxW5yjZh'
   },
   firewatch: {
     title: 'FireWatch AI: Autonomous Safety System',
@@ -364,7 +397,8 @@ const projectModalData = {
       '<strong>React & Particle Engine:</strong> Premium Cyber HUD dashboard with interactive particle physics.',
       '<strong>SentenceTransformers & FAISS:</strong> Powers the safety-critical RAG knowledge base.'
     ],
-    github: 'https://github.com/omerfarooq223/Agentic-Fire-Detection'
+    github: 'https://github.com/omerfarooq223/Agentic-Fire-Detection',
+    linkedin: 'https://lnkd.in/p/dxW5yjZh'
   },
   shapids: {
     title: 'SHAP-Explained Agentic IDS',
@@ -391,6 +425,7 @@ const projectModalData = {
       '<strong>React, Flask, SQLite, Scapy:</strong> Dashboard, backend API, persistence, and live packet capture.'
     ],
     github: 'https://github.com/omerfarooq223/shap-agentic-ids',
+    linkedin: 'https://lnkd.in/p/dsgEbeed',
     isPrivate: true
   },
   asfliot: {
@@ -424,7 +459,8 @@ const projectModalData = {
       '<strong>Differential Privacy:</strong> Sensitivity-aware per-layer Gaussian noise calibration with privacy budget tracking.',
       '<strong>Non-IID Personalization:</strong> Dirichlet α-parameterized data partitioning with PFL layer-split training across heterogeneous clients.'
     ],
-    github: 'https://github.com/omerfarooq223/ASFL-IoT-Research'
+    github: 'https://github.com/omerfarooq223/ASFL-IoT-Research',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7521134422826430465/'
   },
   cairn: {
     title: 'Cairn — Dual-Path RAG Workspace',
@@ -458,7 +494,8 @@ const projectModalData = {
       '<strong>Redis & Celery:</strong> Distributed task queue for background document parsing, PII redaction, embedding, and graph triple extraction.',
       '<strong>Gemini & Groq + MiniLM:</strong> Per-request LLM answer generation, 1536d cloud embeddings, and local 384d <code>all-MiniLM-L6-v2</code> book indexing.'
     ],
-    github: 'https://github.com/omerfarooq223/Cairn'
+    github: 'https://github.com/omerfarooq223/Cairn',
+    linkedin: 'https://lnkd.in/p/dcSYU894'
   },
   clarityhire: {
     title: 'ClarityHire — AI Resume Screening & Bias Detection',
@@ -486,7 +523,8 @@ const projectModalData = {
       '<strong>React + TypeScript + Vite:</strong> Glassmorphic recruiter workspace with ranking, trace, and fairness views.',
       '<strong>Sentence Transformers + Fairlearn:</strong> Semantic matching and responsible-AI evaluation metrics.'
     ],
-    github: 'https://github.com/omerfarooq223/AI-Resume-Screening-Bias-Detection'
+    github: 'https://github.com/omerfarooq223/AI-Resume-Screening-Bias-Detection',
+    linkedin: 'https://lnkd.in/p/dywm-baF'
   },
   nexus: {
     title: 'NexusML: MLOps Pipeline',
@@ -512,7 +550,8 @@ const projectModalData = {
       '<strong>Apache Spark:</strong> Planned distributed processing layer for larger-scale data.',
       '<strong>Python:</strong> Core pipeline orchestration and model workflow.'
     ],
-    github: 'https://github.com/omerfarooq223/nexus-ai-pipeline'
+    github: 'https://github.com/omerfarooq223/nexus-ai-pipeline',
+    linkedin: 'https://lnkd.in/p/d_GQvqKB'
   },
   language: {
     title: 'Language Recognition',
@@ -699,7 +738,8 @@ const projectModalData = {
       '<strong>PostgreSQL & Redis:</strong> Run metadata, audit state, and background queues.',
       '<strong>MinIO/S3 & OpenTelemetry:</strong> Immutable artifact storage and operational visibility.'
     ],
-    github: 'https://github.com/omerfarooq223/ParallelWeb'
+    github: 'https://github.com/omerfarooq223/ParallelWeb',
+    linkedin: 'https://lnkd.in/p/dywm-baF'
   },
   docustratum: {
     title: 'DocuStratum Studio',
@@ -732,7 +772,8 @@ const projectModalData = {
       '<strong>Neural Retrieval & Embeddings:</strong> <code>all-MiniLM-L6-v2</code> (384d), NumPy cosine similarity, deterministic tie-breaking, and SHA-256 LRU cache.',
       '<strong>LLM Gateway & Guardrails:</strong> Groq adapter (LLaMA 3.3 70B), strict citation enforcement engine, and anti-hallucination verification.'
     ],
-    github: 'https://github.com/omerfarooq223/DocuStratum-Studio'
+    github: 'https://github.com/omerfarooq223/DocuStratum-Studio',
+    linkedin: 'https://lnkd.in/p/dPX7uK3y'
   },
   pokemon: {
     title: 'Pokémon TCG AI Battle Agent',
@@ -807,7 +848,9 @@ function renderProjectModalContent(projectId) {
   const overview = document.getElementById('m-overview-inner');
   const githubLink = document.getElementById('m-github-link');
 
-  modalMediaSources = (Array.isArray(data.media) ? data.media : [data.media]).filter(Boolean);
+  modalMediaSources = (Array.isArray(data.media) ? data.media : [data.media])
+    .map(item => (typeof item === 'string' ? item : (item && item.src ? item.src : '')))
+    .filter(Boolean);
   modalMediaIndex = 0;
 
   if (title) title.textContent = data.title;
@@ -835,6 +878,16 @@ function renderProjectModalContent(projectId) {
     } else {
       githubLink.style.display = '';
       githubLink.href = data.github;
+    }
+  }
+
+  const linkedinLink = document.getElementById('m-linkedin-link');
+  if (linkedinLink) {
+    if (data.linkedin) {
+      linkedinLink.style.display = 'inline-flex';
+      linkedinLink.href = data.linkedin;
+    } else {
+      linkedinLink.style.display = 'none';
     }
   }
 
@@ -904,6 +957,7 @@ document.addEventListener('keydown', (e) => {
 window.openProjectModal = openProjectModal;
 window.closeModal = closeModal;
 window.stepModalMedia = stepModalMedia;
+window.setModalMediaSlide = setModalMediaSlide;
 
 
 document.querySelectorAll('.proj-card').forEach(card => {

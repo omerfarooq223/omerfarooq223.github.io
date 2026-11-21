@@ -27,7 +27,7 @@
 6. **Origin Ambiguity Is Not Learning Ambiguity: A Causal Audit of Delayed Supervision in Spike-Based Online Learning** (Submitted, under peer review, 2026, 1st Author) — Causal audit of feedback-origin uncertainty in recurrent spiking learners; exact marginalization matched complete supervision within a 0.01-nat tolerance while removing all 798 extra origin queries.
 
 ## Featured Technical Projects
-- **Gemma Claim Verification Engine**: Autonomous fact-checking and claim verification engine fine-tuned from Google Gemma 4 12B using 4-bit NF4 QLoRA, sub-50ms token latency, and hallucination reduction heuristics. (Repository currently private.)
+- **Gemma Claim Verification Engine**: Autonomous fact-checking and claim verification engine fine-tuned from Google Gemma 4 12B using 4-bit NF4 QLoRA, sub-50ms token latency, and hallucination reduction heuristics. GitHub: https://github.com/omerfarooq223/gemma-claim-verification
 - **Personal AI Employee**: Local-first autonomous executive assistant agent running on custom tool orchestration with local LLMs and persistent task queues.
 - **AutoGrader Agent**: Autonomous multi-agent code grading system evaluating AST correctness, security patterns, and style rubrics.
 - **SHAP Agentic IDS**: Explainable AI network intrusion detection combining gradient boosting with SHAP-driven alert reasoning and automated defensive actions. (Repository currently private.)
