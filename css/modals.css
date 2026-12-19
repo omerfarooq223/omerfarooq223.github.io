@@ -508,7 +508,8 @@
     .cert-lightbox-inner {
       position: relative;
       max-width: min(90vw, 1000px);
-      max-height: calc(100dvh - 40px);
+      max-height: calc(100dvh - 32px);
+      padding: 46px 12px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -523,8 +524,9 @@
     }
 
     .cert-lightbox-img {
+      min-height: 0;
       max-width: 100%;
-      max-height: calc(85vh - 70px);
+      max-height: calc(100dvh - 210px);
       width: auto;
       height: auto;
       object-fit: contain;
@@ -535,8 +537,8 @@
 
     .cert-lightbox-close {
       position: absolute;
-      top: -42px;
-      right: 0;
+      top: 4px;
+      right: 12px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #fff;
@@ -558,19 +560,29 @@
 
     .cert-lightbox-caption {
       text-align: center;
-      margin-top: 16px;
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 0.78rem;
+      margin-top: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      line-height: 1.45;
+    }
+
+    .cert-lightbox-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-shrink: 0;
     }
 
     .cert-lightbox-nav {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 10px;
+      gap: 10px;
     }
 
     .cert-lightbox-nav[hidden] {
@@ -579,8 +591,8 @@
 
     .cert-lightbox-counter {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
       min-width: 44px;
       text-align: center;
     }

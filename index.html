@@ -1407,18 +1407,20 @@
             <button class="cert-lightbox-close" onclick="closeCertLightbox()" aria-label="Close">✕</button>
             <img class="cert-lightbox-img" id="certLightboxImg" src="" alt="Certificate" />
             <div class="cert-lightbox-caption" id="certLightboxCaption"></div>
-            <div class="cert-lightbox-nav" id="certLightboxNav" hidden>
-              <button type="button" class="doc-modal-btn" onclick="stepCertLightbox(-1)" aria-label="Previous slide">‹ Prev</button>
-              <span class="cert-lightbox-counter" id="certLightboxCounter">1 / 2</span>
-              <button type="button" class="doc-modal-btn" onclick="stepCertLightbox(1)" aria-label="Next slide">Next ›</button>
+            <div class="cert-lightbox-actions">
+              <div class="cert-lightbox-nav" id="certLightboxNav" hidden>
+                <button type="button" class="doc-modal-btn" onclick="stepCertLightbox(-1)" aria-label="Previous slide">‹ Prev</button>
+                <span class="cert-lightbox-counter" id="certLightboxCounter">1 / 2</span>
+                <button type="button" class="doc-modal-btn" onclick="stepCertLightbox(1)" aria-label="Next slide">Next ›</button>
+              </div>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="doc-modal-btn cert-lightbox-open"
+                id="certLightboxOpen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+                </svg>
+                Open in New Tab
+              </a>
             </div>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="doc-modal-btn cert-lightbox-open"
-              id="certLightboxOpen">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
-              </svg>
-              Open in New Tab
-            </a>
           </div>
         </div>
       </div>

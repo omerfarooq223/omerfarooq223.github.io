@@ -1685,14 +1685,20 @@ function openCertLightbox(idx) {
 }
 
 function openIeeePresentationsLightbox(event) {
-  if (event) event.preventDefault();
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   activeLightboxGallery = ieeePresentationsData;
   activeLightboxIndex = 0;
   renderCertLightboxItem(activeLightboxGallery[0], activeLightboxGallery.length, 0);
 }
 
 function openRectorAwardsLightbox(event) {
-  if (event) event.preventDefault();
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   activeLightboxGallery = rectorAwardsData;
   activeLightboxIndex = 0;
   renderCertLightboxItem(activeLightboxGallery[0], activeLightboxGallery.length, 0);
@@ -1864,7 +1870,12 @@ if (showMoreExpBtn) {
   // Delegate click event to document to handle all current and future links
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="docs/"], a[href$=".pdf"]');
-    if (link && !link.hasAttribute('download') && !link.classList.contains('doc-modal-btn')) {
+    if (
+      link &&
+      !link.hasAttribute('download') &&
+      !link.classList.contains('doc-modal-btn') &&
+      !link.hasAttribute('onclick')
+    ) {
       e.preventDefault();
       const title = link.getAttribute('data-title') || link.innerText.trim() || "Document Preview";
       openPreview(link.getAttribute('href'), title, e);
