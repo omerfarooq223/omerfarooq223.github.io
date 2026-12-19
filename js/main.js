@@ -117,18 +117,19 @@ function stepModalMedia(direction, userAction = true) {
 const projectModalData = {
   gemmaclaim: {
     title: 'Gemma Claim Verification',
-    subtitle: '🏆 1st Place Winner — AI Hackathon · Gemma Fine-Tuning Competition',
+    subtitle: '🏆 1st Place Winner — AI Seekho Day Hackathon (BNU) · IEEE ICIT 2026 Accepted & Presented',
     media: [
       'images/gemma-slide1.webp',
+      'docs/certificates/gemma-claim-presentation.webp',
       'images/gemma-slide2.webp',
       'images/gemma-slide3.webp',
       'images/gemma-shield.webp'
     ],
     alt: 'Claim Verification Presentation Slides and 1st Place Award Shield',
-    tags: ['Gemma 4 12B', '4-bit NF4 QLoRA', 'PEFT', 'PyTorch', 'Dataset Auditing', 'Contrastive Training', 'Deterministic Inference', 'NLP'],
+    tags: ['Gemma 4 12B', '4-bit NF4 QLoRA', 'PEFT', 'PyTorch', 'Dataset Auditing', 'Contrastive Training', 'IEEE ICIT 2026', 'NLP'],
     overview: [
-      'Hackathon-winning evidence-verification system fine-tuned from <strong>Google Gemma 4 12B</strong> using <strong>4-bit NF4 QLoRA</strong> (with FP16 compute precision). The system performs 3-way claim verification against retrieved evidence passages, categorizing claims into verified truth labels with high reliability.',
-      'The final selected checkpoint achieved <strong>94.40% Accuracy</strong> (472 / 500 correct) and <strong>94.38% Macro-F1</strong> on the 500-example supervised final evaluation benchmark.'
+      '<strong>1st Place Winner</strong> at the AI Seekho Day 2026 Hackathon hosted at <strong>Beaconhouse National University (BNU)</strong>, and also an <strong>accepted &amp; presented peer-reviewed conference paper at IEEE ICIT 2026</strong> (Umar\'s second accepted and presented conference paper).',
+      'This evidence-verification system is fine-tuned from <strong>Google Gemma 4 12B</strong> using <strong>4-bit NF4 QLoRA</strong> (with FP16 compute precision) to perform 3-way claim verification against retrieved evidence passages, achieving <strong>94.40% Accuracy</strong> (472 / 500 correct) and <strong>94.38% Macro-F1</strong> on the 500-example supervised final evaluation benchmark.'
     ],
     featuresTitle: 'Technical Methodology & Pipeline',
     features: [
@@ -1628,22 +1629,85 @@ const certData = [
   { src: 'docs/certificates/cert-new-2.webp', caption: 'AI Fluency for Students - Anthropic' },
   { src: 'docs/certificates/Google Certificate.webp', caption: 'Intro to Generative AI - Google' },
   { src: 'docs/certificates/Peer_Tutoring_Certificate.webp', caption: 'Peer Tutoring Certificate - UMT' },
+  {
+    src: 'docs/certificates/google-introduction-to-ai.webp',
+    caption: 'Introduction to AI - Google (Coursera)',
+    link: 'https://coursera.org/verify/CFTMK395QADB'
+  },
 ];
-function openCertLightbox(idx) {
+let activeLightboxGallery = null;
+let activeLightboxIndex = 0;
+
+const ieeePresentationsData = [
+  {
+    src: 'docs/certificates/asfl-iot-presentation.webp',
+    caption: 'IEEE ICES&T 2026 — ASFL-IoT: Adaptive Secure Federated Learning for Trust-Aware IoT'
+  },
+  {
+    src: 'docs/certificates/gemma-claim-presentation.webp',
+    caption: 'IEEE ICIT 2026 — Failure-Targeted Contrastive Augmentation for Low-Resource Claim Verification'
+  }
+];
+
+const rectorAwardsData = [
+  {
+    src: 'docs/certificates/Rector_Award_Spring_2026.webp',
+    caption: "UMT Rector's Merit Award — Spring 2026 Semester (4.00 / 4.00 SGPA, Nov 30, 2026)"
+  },
+  {
+    src: 'docs/certificates/Rector_Award.webp',
+    caption: "UMT Rector's Merit Award — Fall 2025 Semester (4.00 / 4.00 SGPA, May 7, 2026)"
+  }
+];
+
+function renderCertLightboxItem(item, totalCount, index) {
   const lb = document.getElementById('certLightbox');
   const img = document.getElementById('certLightboxImg');
   const cap = document.getElementById('certLightboxCaption');
   const openBtn = document.getElementById('certLightboxOpen');
-  if (!lb || !certData[idx]) return;
-  img.src = certData[idx].src;
-  cap.textContent = certData[idx].caption;
-  if (openBtn) openBtn.href = certData[idx].link || certData[idx].src;
+  const nav = document.getElementById('certLightboxNav');
+  const counter = document.getElementById('certLightboxCounter');
+  if (!lb || !item) return;
+  img.src = item.src;
+  cap.textContent = item.caption;
+  if (openBtn) openBtn.href = item.link || item.src;
+  if (nav) nav.hidden = totalCount <= 1;
+  if (counter && totalCount > 1) counter.textContent = `${index + 1} / ${totalCount}`;
   lb.classList.add('is-open');
   document.body.style.overflow = 'hidden';
 }
+
+function openCertLightbox(idx) {
+  if (!certData[idx]) return;
+  activeLightboxGallery = null;
+  activeLightboxIndex = 0;
+  renderCertLightboxItem(certData[idx], 1, 0);
+}
+
+function openIeeePresentationsLightbox(event) {
+  if (event) event.preventDefault();
+  activeLightboxGallery = ieeePresentationsData;
+  activeLightboxIndex = 0;
+  renderCertLightboxItem(activeLightboxGallery[0], activeLightboxGallery.length, 0);
+}
+
+function openRectorAwardsLightbox(event) {
+  if (event) event.preventDefault();
+  activeLightboxGallery = rectorAwardsData;
+  activeLightboxIndex = 0;
+  renderCertLightboxItem(activeLightboxGallery[0], activeLightboxGallery.length, 0);
+}
+
+function stepCertLightbox(direction) {
+  if (!activeLightboxGallery || activeLightboxGallery.length < 2) return;
+  activeLightboxIndex = (activeLightboxIndex + direction + activeLightboxGallery.length) % activeLightboxGallery.length;
+  renderCertLightboxItem(activeLightboxGallery[activeLightboxIndex], activeLightboxGallery.length, activeLightboxIndex);
+}
+
 function closeCertLightbox() {
   const lb = document.getElementById('certLightbox');
   if (!lb) return;
+  activeLightboxGallery = null;
   lb.classList.remove('is-open');
   document.body.style.overflow = '';
 }
@@ -1659,6 +1723,10 @@ certLightbox?.addEventListener('click', function (e) {
 document.querySelector('.cert-lightbox-close')?.addEventListener('click', closeCertLightbox);
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeCertLightbox();
+  if (certLightbox?.classList.contains('is-open') && activeLightboxGallery) {
+    if (e.key === 'ArrowRight') stepCertLightbox(1);
+    if (e.key === 'ArrowLeft') stepCertLightbox(-1);
+  }
 });
 
 /* ── Show More Certificates ── */
@@ -1680,6 +1748,9 @@ document.getElementById('showMoreCerts')?.addEventListener('click', (event) => {
 });
 
 window.openCertLightbox = openCertLightbox;
+window.openIeeePresentationsLightbox = openIeeePresentationsLightbox;
+window.openRectorAwardsLightbox = openRectorAwardsLightbox;
+window.stepCertLightbox = stepCertLightbox;
 window.closeCertLightbox = closeCertLightbox;
 window.toggleMoreCerts = toggleMoreCerts;
 

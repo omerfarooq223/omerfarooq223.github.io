@@ -565,6 +565,26 @@
       letter-spacing: 0.04em;
     }
 
+    .cert-lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .cert-lightbox-nav[hidden] {
+      display: none;
+    }
+
+    .cert-lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.72);
+      min-width: 44px;
+      text-align: center;
+    }
+
     /* Glassmorphic Preview Modal */
     .doc-modal {
       position: fixed;

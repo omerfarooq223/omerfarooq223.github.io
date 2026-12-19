@@ -1,6 +1,6 @@
 # Muhammad Umar Farooq - AI/ML & Autonomous Systems Engineer
 
-> Autonomous AI & LLM Systems Engineer, 1st-Place Winner of the AI Seekho Day 2026 Google Gemma Fine-Tuning Hackathon. Specializing in autonomous multi-agent architectures, model fine-tuning (QLoRA, PEFT), cybersecurity intelligence, and production-ready ML engineering.
+> Autonomous AI & LLM Systems Engineer, 1st-Place Winner of the AI Seekho Day 2026 Google Gemma Fine-Tuning Hackathon at BNU. Specializing in autonomous multi-agent architectures, model fine-tuning (QLoRA, PEFT), cybersecurity intelligence, and production-ready ML engineering.
 
 ## Profile Summary
 - **Name**: Muhammad Umar Farooq
@@ -13,21 +13,21 @@
 - **LinkedIn**: https://www.linkedin.com/in/omerfarooq223/
 
 ## Key Honors & Distinctions
-- **1st Place Winner — AI Seekho Day 2026 Gemma Fine-Tuning Hackathon**: Outperformed competitive teams by fine-tuning Google Gemma 4 12B with 4-bit NF4 QLoRA on a curated curriculum of 1,085 audited and contrastive examples, achieving 94.40% verification accuracy and 94.38% macro-F1 with deterministic inference.
+- **1st Place Winner — AI Seekho Day 2026 Gemma Fine-Tuning Hackathon (BNU)**: Outperformed competitive teams at Beaconhouse National University (BNU) by fine-tuning Google Gemma 4 12B with 4-bit NF4 QLoRA on a curated curriculum of 1,085 audited and contrastive examples, achieving 94.40% verification accuracy and 94.38% macro-F1 with deterministic inference.
 - **Loopverse 3.0 Hackathon Participant**: Competed in Loopverse 3.0 organized by LoopLab (Certificate of Participation).
-- **26 Verified Professional Credentials**: Including DataCamp (AI Engineer for Developers, AI Engineer for Data Scientists, FastAPI, Containerization, Introduction to Shell), OpenAI Academy, Anthropic, Google, and Kaggle.
-- **Rector's & Dean's Awards — UMT**: 4.0 SGPA semester honor and top 10% department ranking with 70% merit scholarship (CGPA: 3.85/4.0).
+- **27 Verified Professional Credentials**: Including DataCamp (AI Engineer for Developers, AI Engineer for Data Scientists, FastAPI, Containerization, Introduction to Shell), OpenAI Academy, Anthropic, Google (Coursera Introduction to AI, Intro to Generative AI), and Kaggle.
+- **2× Rector's & Dean's Awards — UMT**: Two-time 4.0 SGPA semester honor (including 6th semester) and top 10% department ranking with 70% merit scholarship (CGPA: 3.85/4.0).
 
 ## Academic Research Papers (ORCID: 0009-0002-3978-7448)
 1. **ASFL-IoT: Adaptive Secure Federated Learning for Trust-Aware IoT** (Accepted & Presented, IEEE ICES&T 2026) — Risk-coupled adaptive trust thresholding, staleness-aware asynchronous aggregation, Byzantine-robust filtering, sensitivity-aware differential privacy, and personalized federated layers in one round lifecycle. GitHub: https://github.com/omerfarooq223/ASFL-IoT-Research
 2. **SHAP-Grounded Agentic Intrusion Alert Triage with Cross-Signal Verification** (Submitted, under peer review, 2026, 1st Author) — Random Forest + TreeSHAP + LangGraph alert review; Cross-Signal Verification detected 20/20 injected LLM contradictions and raised cohort binary accuracy from 62.0% to 90.0%.
-3. **Failure-Targeted Contrastive Augmentation for Low-Resource Claim Verification** (Submitted, under peer review, 2026, 1st Author) — Gemma 4-12B PEFT study on 935 cleaned claim–evidence pairs; 150 audited contrastive examples achieved the highest mean macro-F1 (0.9467) on a sealed 500-item test set.
+3. **Failure-Targeted Contrastive Augmentation for Low-Resource Claim Verification** (Accepted & Presented, IEEE ICIT 2026, 1st Author) — Gemma 4-12B PEFT study on 935 cleaned claim–evidence pairs; 150 audited contrastive examples achieved the highest mean macro-F1 (0.9467) on a sealed 500-item test set.
 4. **RepoMetria: Repository-Grounded Transfer Assessment of Developer Understanding** (Submitted, under peer review, 2026, 1st Author) — Multi-agent repository-grounded assessment validated on 64 developers across 7 roles; human-expert scoring reliability ICC = .877.
 5. **Post-Compromise Recovery of Persistent Agent State under Incomplete Provenance: A Controlled Empirical Study** (Submitted, under peer review, 2026, 1st Author) — Selective recovery of persistent agent memory and skills when historical lineage and replay state are partially missing.
 6. **Origin Ambiguity Is Not Learning Ambiguity: A Causal Audit of Delayed Supervision in Spike-Based Online Learning** (Submitted, under peer review, 2026, 1st Author) — Causal audit of feedback-origin uncertainty in recurrent spiking learners; exact marginalization matched complete supervision within a 0.01-nat tolerance while removing all 798 extra origin queries.
 
 ## Featured Technical Projects
-- **Gemma Claim Verification Engine**: Autonomous fact-checking and claim verification engine fine-tuned from Google Gemma 4 12B using 4-bit NF4 QLoRA, sub-50ms token latency, and hallucination reduction heuristics. GitHub: https://github.com/omerfarooq223/gemma-claim-verification
+- **Gemma Claim Verification Engine**: 1st Place Hackathon Winner at BNU & Accepted Conference Paper — Autonomous fact-checking and claim verification engine fine-tuned from Google Gemma 4 12B using 4-bit NF4 QLoRA, sub-50ms token latency, and hallucination reduction heuristics. GitHub: https://github.com/omerfarooq223/gemma-claim-verification
 - **Personal AI Employee**: Local-first autonomous executive assistant agent running on custom tool orchestration with local LLMs and persistent task queues.
 - **AutoGrader Agent**: Autonomous multi-agent code grading system evaluating AST correctness, security patterns, and style rubrics.
 - **SHAP Agentic IDS**: Explainable AI network intrusion detection combining gradient boosting with SHAP-driven alert reasoning and automated defensive actions. (Repository currently private.)
